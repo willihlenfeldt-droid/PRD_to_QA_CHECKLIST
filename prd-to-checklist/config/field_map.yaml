@@ -1,0 +1,155 @@
+# PRD field mappings to canonical names
+fields:
+  # Basic program information
+  display_name:  # This will be used for the member-facing program name
+    - "Health Plan name - member facing"  # From Execution Kickoff Notes tab
+    
+  program_name:  # Internal program name/ID
+    - "Value Added Benefit Name"
+    - "Client Name"
+    - "Program name - internal"  # From Execution Kickoff Notes tab
+  
+  program_start_date:
+    - "Program Start Date (Digital Launch)"  # From Execution Kickoff Notes tab
+  
+  program_end_date:
+    - "Program end date (Eligibility End Date)"  # From Execution Kickoff Notes tab
+  
+  redemption_end_date:
+    - "Redemption end date"  # From Execution Kickoff Notes tab
+    
+  # Promotion information from Scoring Config tab
+  promotions:
+    activity_name:
+      - "Activity Name"  # State approved name, needs to match portal copy
+    
+    activity_start_date:
+      - "Activity Start Date"
+    
+    activity_end_date:
+      - "Activity End Date"
+    
+    visibility:
+      - "Member facing or Admin only"
+    
+    behavior_code:
+      - "Behavior Code"
+      
+    exception_behavior_code:
+      - "Behavior Code for Exceptions"
+      
+    data_source:
+      - "Data Source"
+      
+    sub_population:
+      - "Sub PopID"
+      
+    activity_description:
+      - "Activity Description"
+      
+    eligible_members:
+      - "Eligible Member Restrictions and Identifiers"
+      
+    attribute_assignment:
+      - "Attribute Assignment"
+      
+    incentive_details:
+      - "Incentive Amount, Frequency and Cap"
+      
+    completion_indicator:
+      - "Completion Indicator (if applicable)"
+      
+    configuration_setup:
+      - "Configuration Setup"
+      
+    reward_type:
+      - "Reward Type"
+      
+    reward_vendor:
+      - "Reward Vendor + Product"
+      
+    reward_merchant:
+      - "Reward Merchant"
+  
+  description:
+    - "VAB Description"
+    - "Benefit Description"
+  
+  target_population:
+    - "Target population"
+    - "Target population\n(class, plan, product)"
+  
+  eligibility_criteria:
+    - "Benefit Eligibility Criteria"
+    
+  redemption_limit:
+    - "Redemption Limit"
+
+# QA Checklist specific mappings
+checklist:
+  metadata:
+    program_id:
+      prd_field: "program_id"  # We'll need to extract this from the filename
+      pattern: '[0-9]{4,5}-[0-9]{2}-[0-9]{2}-[A-Z]+-[A-Z]+-[A-Z]+'  # Format like "10701-26-29-ELEV-CA-VAB"
+      required: true
+    
+    prd_ref:
+      prd_field: "file_path"  # We'll use the full file path as reference
+      required: true
+  start_date:
+    - "Program Start Date (Digital Launch)"  # From Execution Kickoff Notes tab
+    - "activity start date"
+    - "start date"
+    - "visible start"
+  end_date:
+    - "Program end date (Eligibility End Date)"  # From Execution Kickoff Notes tab
+    - "activity end date"
+    - "end date"
+    - "visible end"
+  redemption_end_date:
+    - "Redemption end date"  # From Execution Kickoff Notes tab
+  behavior_code:
+    - "behavior code"
+    - "behavior code elevance"
+    - "icario behavior code"
+  eligible_member_identifiers:
+    - "eligible member restrictions and identifiers"
+    - "member eligibility"
+    - "eligibility criteria"
+  incentive_amount:
+    - "incentive amount"
+    - "reward amount"
+    - "incentive value"
+  reward_type:
+    - "reward type"
+    - "incentive type"
+  reward_vendor_product:
+    - "reward vendor + product"
+    - "vendor product"
+  reward_merchant:
+    - "reward merchant"
+    - "merchant"
+
+# Program-specific configurations
+programs:
+  CA:
+    checklist_template: "ca_checklist_template.xlsx"
+    required_fields:
+      - activity_name
+      - start_date
+      - end_date
+      - behavior_code
+  TX:
+    checklist_template: "tx_checklist_template.xlsx"
+    required_fields:
+      - activity_name
+      - start_date
+      - end_date
+      - behavior_code
+  NY:
+    checklist_template: "ny_checklist_template.xlsx"
+    required_fields:
+      - activity_name
+      - start_date
+      - end_date
+      - behavior_code
